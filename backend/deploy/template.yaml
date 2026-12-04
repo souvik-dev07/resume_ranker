@@ -30,7 +30,7 @@ Parameters:
 
   FrontendOrigins:
     Type: CommaDelimitedList
-    Default: "https://resume-ranker.vercel.app,http://localhost:5173,http://127.0.0.1:5173"
+    Default: "https://resume-ranker-virid.vercel.app,https://resume-ranker.vercel.app,http://localhost:5173,http://127.0.0.1:5173"
     Description: Explicitly allowed browser origins for production CORS and CSRF verification
 
   EnableSchedule:

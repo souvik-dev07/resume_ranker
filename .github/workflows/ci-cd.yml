@@ -309,6 +309,7 @@ jobs:
             --parameter-overrides \
               S3BucketName=${{ secrets.S3_BUCKET_NAME || 'resume-ranker-prod-storage' }} \
               DynamoDBTableName=${{ secrets.DYNAMODB_TABLE_NAME || 'ResumePlatform' }} \
+              FrontendOrigins="https://resume-ranker-virid.vercel.app,http://localhost:5173,http://127.0.0.1:5173" \
               Environment=prod \
               EnableSchedule=true
 
