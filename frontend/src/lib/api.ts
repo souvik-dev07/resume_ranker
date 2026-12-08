@@ -63,7 +63,6 @@ async function apiFetch<T>(
     const res = await fetch(`${API_BASE}${path}`, {
       ...fetchOpts,
       signal: controller.signal,
-      credentials: 'include',
       headers: {
         'Content-Type': 'application/json',
         ...(sessionId ? { 'X-Session-ID': sessionId } : {}),
@@ -509,7 +508,6 @@ export async function uploadResumesToBackend(
 
       const xhr = new XMLHttpRequest();
       xhr.open('POST', `${API_BASE}/api/v2/jobs/${jobId}/resumes`, true);
-      xhr.withCredentials = true;
 
       xhr.upload.onprogress = (evt) => {
         if (evt.lengthComputable) {
@@ -651,7 +649,7 @@ export function subscribeToJobExtraction(
   const url = isDev && sessionId && typeof document !== 'undefined' && !document.cookie.includes('job_session_id=')
     ? `${API_BASE}/api/v2/jobs/${jobId}/extract?session_id=${encodeURIComponent(sessionId)}`
     : `${API_BASE}/api/v2/jobs/${jobId}/extract`;
-  const es = new EventSource(url, { withCredentials: true });
+  const es = new EventSource(url);
 
   es.addEventListener('progress', (e) => {
     try {
@@ -704,7 +702,6 @@ export async function getJobStatus(jobId: string): Promise<JobStatusResponse> {
     const res = await fetch(`${API_BASE}/api/v2/jobs/${jobId}/status`, {
       method: 'GET',
       cache: 'no-store',
-      credentials: 'include',
       headers: sessionId ? { 'X-Session-ID': sessionId } : {},
       signal: controller.signal,
     });
@@ -751,7 +748,6 @@ export async function pollJobStatus(
     const res = await fetch(`${API_BASE}/api/v2/jobs/${jobId}/status`, {
       method: 'GET',
       headers,
-      credentials: 'include',
       cache: currentEtag ? 'default' : 'no-store',
       signal: controller.signal,
     });
@@ -836,7 +832,6 @@ export async function checkAts(file: File): Promise<AtsCheckResponse> {
 
   const res = await fetch(`${API_BASE}/api/v2/jobs/ats-check`, {
     method: 'POST',
-    credentials: 'include',
     body: formData,
   });
 
@@ -869,7 +864,6 @@ export async function updateCandidateDecision(
 export async function exportCandidatesCsv(jobId: string): Promise<string> {
   const res = await fetch(`${API_BASE}/api/v2/jobs/${jobId}/export/csv`, {
     method: 'GET',
-    credentials: 'include',
     headers: {
       Accept: 'text/csv',
     },

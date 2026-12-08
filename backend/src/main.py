@@ -102,20 +102,9 @@ def create_app() -> FastAPI:
     settings = get_settings()
     origins = []
 
-    # Only allow localhost origins in non-production environments to avoid security 
-    # vulnerabilities in production deployments.
-    if settings.environment != "prod":
-        origins.extend([
-            "http://localhost:5173",
-            "http://127.0.0.1:5173",
-        ])
-
     if settings.frontend_url:
-        # Support comma-separated strings of origins
-        frontend_origins = [org.strip() for org in settings.frontend_url.split(",") if org.strip()]
-        for org in frontend_origins:
-            if org not in origins:
-                origins.append(org)
+        # Support comma-separated strings of origins from FRONTEND_URL
+        origins = [org.strip() for org in settings.frontend_url.split(",") if org.strip()]
 
     if settings.environment == "prod" and not origins:
         logger.warning(
@@ -130,8 +119,8 @@ def create_app() -> FastAPI:
     app.add_middleware(
         CORSMiddleware,
         allow_origins=origins,
-        allow_credentials=True,
-        allow_methods=["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
+        allow_credentials=False,
+        allow_methods=["GET", "POST", "PATCH", "OPTIONS"],
         allow_headers=["*"],
     )
 
